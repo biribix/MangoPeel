@@ -1,0 +1,26 @@
+[general]
+import = [
+	"~/.config/alacritty/moss-dark.toml"
+]
+
+[font]
+size = 22
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[window]
+opacity = 0.9
+
+[colors.selection]
+text = "CellBackground"
+background = "CellForeground"

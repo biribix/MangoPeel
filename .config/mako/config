@@ -1,0 +1,10 @@
+font=monospace 13
+background-color=#141414
+text-color=#e6e6e6
+border-size=2
+border-color=#52796f
+border-radius=0
+padding=12
+margin=16
+default-timeout=5000
+anchor=top-right

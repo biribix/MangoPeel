@@ -1,0 +1,49 @@
+# ============================================================
+# Tema Dark Gray + Moss Accent (Grises neutros / Negro / Toque verde)
+# ============================================================
+
+[colors.primary]
+background = "#141414"        # Gris carbón muy oscuro neutro (sin tinte verde)
+foreground = "#d4d4d4"        # Gris claro neutro para el texto
+dim_foreground = "#9a9a9a"
+bright_foreground = "#e6e6e6"
+
+[colors.cursor]
+text = "#141414"
+cursor = "#d4d4d4"
+
+[colors.vi_mode_cursor]
+text = "#141414"
+cursor = "#6b9080"
+
+[colors.search.matches]
+foreground = "#141414"
+background = "#8a8a8a"
+
+[colors.search.focused_match]
+foreground = "#141414"
+background = "#52796f"
+
+[colors.selection]
+text = "#e6e6e6"
+background = "#2a2a2a"        # Gris oscuro neutro en lugar de verde
+
+[colors.normal]
+black   = "#1e1e1e"           # Gris muy oscuro
+red     = "#b85c5c"
+green   = "#52796f"           # Tu verde musgo
+yellow  = "#b5a46d"
+blue    = "#6e88a3"
+magenta = "#8f7a9c"
+cyan    = "#6b8e8e"
+white   = "#c4c4c4"
+
+[colors.bright]
+black   = "#3a3a3a"           # Gris medio-oscuro (para comentarios/texto tenue)
+red     = "#cc6e6e"
+green   = "#6b9080"
+yellow  = "#c9b87f"
+blue    = "#829db8"
+magenta = "#a690b3"
+cyan    = "#82a6a6"
+white   = "#e6e6e6"

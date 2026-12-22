@@ -1,0 +1,82 @@
+* {
+    bg:          rgba(20, 20, 20, 0.94);
+    bg-alt:      #1e1e1e;
+    border-col:  #2a2a2a;
+    fg:          #e6e6e6;
+    fg-dim:      #d4d4d4;
+    muted:       #9a9a9a;
+    moss:        #52796f;
+    sage-lt:     #a3c1ad;
+
+    font:             "monospace bold 14";
+    background-color: transparent;
+    text-color:       @fg;
+    border-radius:    0px;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    fullscreen:       true;
+    background-color: @bg;
+    padding:          6% 8%;
+}
+
+mainbox {
+    spacing:  40px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border:           1px;
+    border-color:     @border-col;
+    padding:          12px 18px;
+    margin:           0% 30%;
+    children:         [ entry ];
+}
+
+entry {
+    text-color:        @fg;
+    placeholder:       "Buscar...";
+    placeholder-color: @muted;
+    horizontal-align:  0.5;
+}
+
+listview {
+    columns:       7;
+    lines:         4;
+    flow:          horizontal;
+    fixed-columns: true;
+    fixed-height:  true;
+    spacing:       24px;
+    cycle:         false;
+    dynamic:       false;
+    scrollbar:     false;
+}
+
+element {
+    orientation:      vertical;
+    padding:          20px 10px;
+    spacing:          12px;
+    background-color: transparent;
+    text-color:       @fg-dim;
+}
+
+element selected.normal {
+    background-color: @moss;
+    text-color:       @fg;
+}
+
+element-icon {
+    size:             64px;
+    horizontal-align: 0.5;
+    background-color: transparent;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    text-color:       inherit;
+}
