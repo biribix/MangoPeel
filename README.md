@@ -44,7 +44,7 @@ sudo ln -s /etc/sv/zramen /var/service/
 `wayfreeze` is not in the official Void Linux repositories, so it needs to be compiled with Cargo (requires `rust`, `cargo`, `pkg-config`, `wayland-devel`, and `libxkbcommon-devel`, already included in `packages.txt`):
 
 ```bash
-git clone https://github.com/Jappie3/wayfreeze.git /tmp/wayfreeze
+git clone [https://github.com/Jappie3/wayfreeze.git](https://github.com/Jappie3/wayfreeze.git) /tmp/wayfreeze
 cd /tmp/wayfreeze
 cargo build --release
 sudo install -Dm755 target/release/wayfreeze /usr/local/bin/wayfreeze
@@ -58,7 +58,7 @@ cd ~ && rm -rf /tmp/wayfreeze
 Clone the repository and copy the configuration files to `~/.config/`:
 
 ```bash
-git clone https://github.com/biribix/MangoPeel.git ~/MangoPeel
+git clone [https://github.com/biribix/MangoPeel.git](https://github.com/biribix/MangoPeel.git) ~/MangoPeel
 mkdir -p ~/.config
 cp -r ~/MangoPeel/.config/* ~/.config/
 ```
@@ -108,6 +108,45 @@ _greetd ALL=(ALL) NOPASSWD: /usr/bin/poweroff, /usr/bin/reboot
 
 ---
 
+## Audio (PipeWire + WirePlumber)
+
+For audio to work properly on Void Linux (with support for PulseAudio and ALSA applications) and for the `VOL` module to appear in Waybar, perform the following configuration once:
+
+### 1. PipeWire and WirePlumber Symlinks
+Make sure PipeWire automatically starts `wireplumber` and `pipewire-pulse`:
+
+```bash
+sudo mkdir -p /etc/pipewire/pipewire.conf.d
+sudo ln -sf /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d/
+sudo ln -sf /usr/share/examples/wireplumber/20-pipewire-pulse.conf /etc/pipewire/pipewire.conf.d/
+```
+
+### 2. ALSA Integration
+Enable ALSA output through PipeWire:
+
+```bash
+sudo mkdir -p /etc/alsa/conf.d
+sudo ln -sf /usr/share/alsa/alsa.conf.d/50-pipewire.conf /etc/alsa/conf.d/
+sudo ln -sf /usr/share/alsa/alsa.conf.d/99-pipewire-default.conf /etc/alsa/conf.d/
+```
+
+### 3. Permissions and D-Bus Session
+If you are not using `elogind`, add your user to the `audio` and `video` groups:
+
+```bash
+sudo usermod -aG audio,video "$USER"
+```
+
+In addition, the `dbus` service must be enabled (`/var/service/dbus`) and MangoWM must be launched with `dbus-run-session mango`.
+
+### 4. Volume Control
+In Waybar, the `VOL` module is configured with `wireplumber`:
+- **Left click:** mute / unmute sound.
+- **Right click:** open `pwvucontrol`.
+- **Mouse wheel:** raise / lower volume.
+
+*(After adding the groups, log out or reboot for the changes to take effect).*
+
 ## Configuration & Keybinding Summary
 
 - **Screenshots:**
@@ -128,6 +167,8 @@ _greetd ALL=(ALL) NOPASSWD: /usr/bin/poweroff, /usr/bin/reboot
 
 ```bash
 mkdir -p ~/Templates/MangoPeel/.config
+xbps-query -m | xargs -n1 xbps-uhelper getpkgname > packages.txt
+
 cp -r ~/.config/{alacritty,mako,mango,nvim,rofi,waybar} ~/Templates/MangoPeel/.config/
 cd ~/Templates/MangoPeel
 git add .

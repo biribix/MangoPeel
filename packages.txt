@@ -13,10 +13,10 @@ git
 greetd
 grim
 grub-x86_64-efi
-libdrm
-libgcc
+libdrm-32bit
+libgcc-32bit
 libnotify
-libstdc++
+libstdc++-32bit
 libxkbcommon-devel
 mako
 mangowc
@@ -25,10 +25,11 @@ neovim
 nerd-fonts-ttf
 noto-fonts-ttf
 nvidia
-nvidia-libs
+nvidia-libs-32bit
 nwg-look
 pipewire
 pkg-config
+pwvucontrol
 rofi
 rust
 slurp
