@@ -38,7 +38,7 @@ cd ~ && rm -rf /tmp/wayfreeze
 Clone the repository and copy the configuration files to `~/.config/`:
 
 ```
-git clone https://github.com/YOUR_USERNAME/MangoPeel.git ~/MangoPeel
+git clone https://github.com/biribix/MangoPeel.git ~/MangoPeel
 mkdir -p ~/.config
 cp -r ~/MangoPeel/.config/* ~/.config/
 
@@ -85,7 +85,7 @@ mkdir -p ~/Pictures/Screenshots
 In `/etc/greetd/config.toml`, make sure to launch MangoWM with `dbus-run-session` so Nautilus, the clipboard, and notifications (`mako`) work properly:
 
 ```
-command = "tuigreet --cmd 'dbus-run-session mango'"
+command = "tuigreet --time --remember --power-shutdown 'loginctl poweroff' --power-reboot 'loginctl reboot' --cmd 'dbus-run-session mango'"
 
 ```
 
