@@ -7,6 +7,9 @@ configuration {
     display-window:      "";
     drun-display-format: "{name}";
     disable-history:     false;
+    hover-select:        true;
+    me-select-entry:     "";
+    me-accept-entry:     "MousePrimary";
 }
 
 @theme "~/.config/rofi/moss-dark.rasi"

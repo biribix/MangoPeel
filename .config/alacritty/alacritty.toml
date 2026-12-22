@@ -19,7 +19,7 @@ family = "JetBrainsMono Nerd Font"
 style = "Italic"
 
 [window]
-opacity = 0.9
+opacity = 0.96
 
 [colors.selection]
 text = "CellBackground"
