@@ -66,7 +66,7 @@ cp -r ~/MangoPeel/.config/* ~/.config/
 Make the scripts executable and create the screenshots folder:
 
 ```bash
-chmod +x ~/.config/mango/screenshot.sh ~/.config/mango/wallpaper.sh ~/.config/waybar/powermenu.sh
+chmod +x ~/.config/mango/screenshot.sh ~/.config/mango/wallpaper.sh ~/.config/waybar/powermenu.sh ~/.config/mango/cliphist-rofi.sh
 mkdir -p ~/Pictures/Screenshots
 ```
 

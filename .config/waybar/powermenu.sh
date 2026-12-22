@@ -39,11 +39,17 @@ listview {
     fixed-height:  true;
     spacing:       4px;
     scrollbar:     false;
+    border:        0px;
 }
 element {
     orientation:      horizontal;
     children:         [ element-text ];
     padding:          10px 14px;
+    background-color: #141414;
+    text-color:       #d4d4d4;
+}
+element normal.normal,
+element alternate.normal {
     background-color: #141414;
     text-color:       #d4d4d4;
 }
@@ -62,19 +68,19 @@ element-text {
 }
 '
 
-chosen="$(printf "%s\n%s\n%s\n%s" "$shutdown" "$reboot" "$logout" "$firmware" | rofi -dmenu -i -no-show-icons -no-fixed-num-lines -theme-str "$rofi_theme")"
+chosen="$(printf "%s\n%s\n%s\n%s" "$shutdown" "$reboot" "$logout" "$firmware" | rofi -no-config -dmenu -i -no-show-icons -no-fixed-num-lines -hover-select -me-select-entry "" -me-accept-entry "MousePrimary" -theme-str "$rofi_theme")"
 
 case "$chosen" in
-    "$shutdown")
-        loginctl poweroff 2>/dev/null || sudo poweroff
-        ;;
-    "$reboot")
-        loginctl reboot 2>/dev/null || sudo reboot
-        ;;
-    "$logout")
-        pkill -TERM -u "$USER" mango || loginctl terminate-session "$XDG_SESSION_ID"
-        ;;
-    "$firmware")
-        loginctl reboot --firmware-setup 2>/dev/null || sudo efibootmgr --bootnext $(efibootmgr | awk '/BootCurrent/ {print $2}') 2>/dev/null
-        ;;
+"$shutdown")
+  loginctl poweroff 2>/dev/null || sudo poweroff
+  ;;
+"$reboot")
+  loginctl reboot 2>/dev/null || sudo reboot
+  ;;
+"$logout")
+  pkill -TERM -u "$USER" mango || loginctl terminate-session "$XDG_SESSION_ID"
+  ;;
+"$firmware")
+  loginctl reboot --firmware-setup 2>/dev/null || sudo efibootmgr --bootnext $(efibootmgr | awk '/BootCurrent/ {print $2}') 2>/dev/null
+  ;;
 esac
