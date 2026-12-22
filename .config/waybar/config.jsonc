@@ -6,7 +6,6 @@
 
     "modules-left": [
         "ext/workspaces",
-        "dwl/window"
     ],
     "modules-center": [
         "clock"
@@ -43,14 +42,6 @@
         "ignore-hidden": true,
         "on-click": "activate",
         "on-click-right": "deactivate"
-    },
-
-    "dwl/window": {
-        "format": " {title}",
-        "max-length": 45,
-        "rewrite": {
-            "": " "
-        }
     },
 
     "clock": {
