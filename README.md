@@ -169,7 +169,7 @@ In Waybar, the `VOL` module is configured with `wireplumber`:
 mkdir -p ~/Templates/MangoPeel/.config
 xbps-query -m | xargs -n1 xbps-uhelper getpkgname > packages.txt
 
-cp -r ~/.config/{alacritty,mako,mango,nvim,rofi,waybar} ~/Templates/MangoPeel/.config/
+cp -r ~/.config/{alacritty,mako,mango,nvim,rofi,waybar,yazi,swaylock} ~/Templates/MangoPeel/.config/
 cd ~/Templates/MangoPeel
 git add .
 git commit -m "Update dotfiles"
