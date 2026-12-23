@@ -1,0 +1,147 @@
+# ============================================================
+# Yazi Theme - Moss Dark (Grises neutros / Verde musgo / Cuadrado)
+# ============================================================
+
+[manager]
+cwd = { fg = "#6b9080" }
+
+# Elemento seleccionado / bajo el cursor
+hovered         = { fg = "#e6e6e6", bg = "#2a2a2a", bold = true }
+preview_hovered = { fg = "#e6e6e6", bg = "#1e1e1e" }
+
+# Búsqueda
+find_keyword  = { fg = "#141414", bg = "#a3c1ad", bold = true }
+find_position = { fg = "#52796f", bg = "reset", bold = true, italic = true }
+
+# Marcas (seleccionados con Espacio)
+marker_copied   = { fg = "#6b9080", bg = "#6b9080" }
+marker_cut      = { fg = "#b85c5c", bg = "#b85c5c" }
+marker_marked   = { fg = "#52796f", bg = "#52796f" }
+marker_selected = { fg = "#a3c1ad", bg = "#a3c1ad" }
+
+# Contador de pestañas (Tab)
+tab_active   = { fg = "#e6e6e6", bg = "#52796f", bold = true }
+tab_inactive = { fg = "#9a9a9a", bg = "#1e1e1e" }
+
+# Contador de elementos marcados / copiados / cortados
+count_copied   = { fg = "#141414", bg = "#6b9080" }
+count_cut      = { fg = "#141414", bg = "#b85c5c" }
+count_selected = { fg = "#141414", bg = "#a3c1ad" }
+
+# Bordes de las columnas (gris oscuro neutro y línea recta)
+border_symbol = "│"
+border_style  = { fg = "#2a2a2a" }
+
+[status]
+overall = { fg = "#d4d4d4", bg = "#141414" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Modo actual (NORMAL, SELECT, UNSET)
+perm_type  = { fg = "#6b9080" }
+perm_read  = { fg = "#b5a46d" }
+perm_write = { fg = "#b85c5c" }
+perm_exec  = { fg = "#52796f" }
+perm_sep   = { fg = "#3a3a3a" }
+
+# Barra de progreso
+progress_label  = { fg = "#e6e6e6", bold = true }
+progress_normal = { fg = "#52796f", bg = "#1e1e1e" }
+progress_error  = { fg = "#b85c5c", bg = "#1e1e1e" }
+
+[mode]
+normal_main = { fg = "#e6e6e6", bg = "#52796f", bold = true }
+normal_alt  = { fg = "#e6e6e6", bg = "#2a2a2a" }
+
+select_main = { fg = "#141414", bg = "#a3c1ad", bold = true }
+select_alt  = { fg = "#e6e6e6", bg = "#2a2a2a" }
+
+unset_main  = { fg = "#141414", bg = "#b85c5c", bold = true }
+unset_alt   = { fg = "#e6e6e6", bg = "#2a2a2a" }
+
+[tabs]
+active   = { fg = "#e6e6e6", bg = "#52796f", bold = true }
+inactive = { fg = "#9a9a9a", bg = "#1e1e1e" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[input]
+border   = { fg = "#52796f" }
+title    = { fg = "#e6e6e6" }
+value    = { fg = "#d4d4d4" }
+selected = { reversed = true }
+
+[select]
+border   = { fg = "#52796f" }
+active   = { fg = "#e6e6e6", bg = "#2a2a2a", bold = true }
+inactive = { fg = "#d4d4d4" }
+
+[tasks]
+border  = { fg = "#52796f" }
+title   = { fg = "#e6e6e6" }
+hovered = { fg = "#e6e6e6", bg = "#2a2a2a", bold = true }
+
+[which]
+cols            = 3
+mask            = { bg = "#141414" }
+cand            = { fg = "#6b9080" }
+rest            = { fg = "#9a9a9a" }
+desc            = { fg = "#d4d4d4" }
+separator       = "  "
+separator_style = { fg = "#3a3a3a" }
+
+[help]
+on      = { fg = "#6b9080" }
+run     = { fg = "#d4d4d4" }
+desc    = { fg = "#9a9a9a" }
+hovered = { fg = "#e6e6e6", bg = "#2a2a2a", bold = true }
+footer  = { fg = "#141414", bg = "#52796f" }
+
+[filetype]
+rules = [
+	# Carpetas
+	{ url = "*/", fg = "#6b9080", bold = true },
+
+	# Imágenes
+	{ mime = "image/*", fg = "#b5a46d" },
+
+	# Vídeos y audio
+	{ mime = "{audio,video}/*", fg = "#8f7a9c" },
+
+	# Comprimidos
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#b85c5c" },
+
+	# Documentos
+	{ mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#a3c1ad" },
+
+	# Fallbacks
+	{ url = "*", fg = "#d4d4d4" },
+	{ url = "*/", fg = "#6b9080" },
+]
+
+[indicator]
+parent  = { reversed = true }
+preview = { reversed = true }
+padding = { open = " ", close = " " }
+
+[icon]
+globs = []
+dirs = [
+	{ name = ".config", text = "", fg = "#52796f" },
+	{ name = ".git", text = "", fg = "#52796f" },
+	{ name = "Desktop", text = "", fg = "#6b9080" },
+	{ name = "Documents", text = "", fg = "#6b9080" },
+	{ name = "Downloads", text = "", fg = "#6b9080" },
+	{ name = "Music", text = "", fg = "#6b9080" },
+	{ name = "Pictures", text = "", fg = "#6b9080" },
+	{ name = "Videos", text = "", fg = "#6b9080" },
+]
+files = []
+exts = []
+conds = [
+	# Carpetas normales y ocultas
+	{ if = "dir", text = "", fg = "#6b9080" },
+	{ if = "orphan", text = "", fg = "#b85c5c" },
+	{ if = "link", text = "", fg = "#a3c1ad" },
+	{ if = "exec", text = "", fg = "#52796f" },
+]

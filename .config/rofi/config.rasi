@@ -1,7 +1,6 @@
 configuration {
     modi:                "drun,run,window";
     show-icons:          true;
-    icon-theme:          "MacTahoe-dark";
     display-drun:        "";
     display-run:         "";
     display-window:      "";
